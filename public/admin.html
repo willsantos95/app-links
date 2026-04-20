@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link Redirector V2</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>Link Redirector V2</h1>
+        <p>Painel web para criar, filtrar e gerenciar links curtos.</p>
+      </div>
+      <div class="admin-key-box card">
+        <label for="adminKey">ADMIN_KEY</label>
+        <input id="adminKey" type="password" placeholder="Digite sua chave admin" />
+        <button id="saveAdminKeyBtn">Salvar chave</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat card"><span>Total de links</span><strong id="statTotalLinks">-</strong></div>
+      <div class="stat card"><span>Links ativos</span><strong id="statActiveLinks">-</strong></div>
+      <div class="stat card"><span>Links inativos</span><strong id="statInactiveLinks">-</strong></div>
+      <div class="stat card"><span>Total de cliques</span><strong id="statTotalClicks">-</strong></div>
+      <div class="stat card"><span>Cliques hoje</span><strong id="statTodayClicks">-</strong></div>
+    </section>
+
+    <section class="grid two-cols">
+      <div class="card">
+        <h2>Criar link</h2>
+        <form id="createLinkForm" class="stack">
+          <div>
+            <label for="url">URL original</label>
+            <input id="url" name="url" type="url" required placeholder="https://..." />
+          </div>
+          <div>
+            <label for="customCode">Código personalizado</label>
+            <input id="customCode" name="customCode" type="text" placeholder="opcional" />
+          </div>
+          <button type="submit">Criar link</button>
+        </form>
+        <pre id="createResult" class="result"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Filtros</h2>
+        <form id="filtersForm" class="stack">
+          <div>
+            <label for="search">Buscar por código ou URL</label>
+            <input id="search" name="search" type="text" placeholder="ex: oferta-tv" />
+          </div>
+          <div class="grid two-small">
+            <div>
+              <label for="startDate">Data inicial</label>
+              <input id="startDate" name="startDate" type="date" />
+            </div>
+            <div>
+              <label for="endDate">Data final</label>
+              <input id="endDate" name="endDate" type="date" />
+            </div>
+          </div>
+          <div>
+            <label for="active">Status</label>
+            <select id="active" name="active">
+              <option value="">Todos</option>
+              <option value="true">Ativos</option>
+              <option value="false">Inativos</option>
+            </select>
+          </div>
+          <button type="submit">Aplicar filtros</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Links cadastrados</h2>
+        <button id="reloadLinksBtn" class="secondary">Atualizar lista</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Link curto</th>
+              <th>Destino</th>
+              <th>Cliques</th>
+              <th>Status</th>
+              <th>Criado em</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="linksTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Histórico de cliques</h2>
+        <span id="clicksTitleHint">Selecione um link para visualizar os cliques</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>IP</th>
+              <th>User-Agent</th>
+              <th>Referer</th>
+            </tr>
+          </thead>
+          <tbody id="clicksTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

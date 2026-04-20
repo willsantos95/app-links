@@ -1,0 +1,15 @@
+{
+  "name": "link-redirector-app-v2",
+  "version": "2.0.0",
+  "description": "Encurtador e redirecionador de links com painel web, Node.js, Express e PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
